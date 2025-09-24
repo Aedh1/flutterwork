@@ -1,0 +1,48 @@
+name: survilink_morse
+description: "SurviLink Morse App - envoyer/recevoir du code Morse"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Icônes iOS
+  cupertino_icons: ^1.0.8
+
+  # 🎵 Sons (pour le bip Morse)
+  audioplayers: ^5.2.1
+
+  # 📳 Vibration (dot/dash feedback)
+  vibration: ^1.7.7
+
+  # ✍️ Polices modernes (UI stylée)
+  google_fonts: ^6.2.1
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.0
+  geolocator: ^9.0.2
+  # si tu veux ouvrir Google Maps depuis l'app
+  http: 1.5.0
+  path_provider: ^2.0.15
+  flutter_tts: ^3.8.3
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # 🔊 Assets pour les sons du Morse
+  assets:
+    - assets/sounds/dot.mp3
+    - assets/sounds/dash.mp3
+    - assets/images/default.png
+    - assets/images/redpress.png
+    - assets/images/blackpress.png
