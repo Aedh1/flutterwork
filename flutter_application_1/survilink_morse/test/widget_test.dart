@@ -88,7 +88,7 @@ class _MorseScreenState extends State<MorseScreen> {
     if (!morseLine.endsWith(' / ')) {
       // Si un espace lettre est déjà là, on le remplace par " / "
       if (morseLine.endsWith(' ')) {
-        setState(() => morseLine = morseLine.trimRight() + " / ");
+        setState(() => morseLine = "${morseLine.trimRight()} / ");
       } else {
         setState(() => morseLine += " / ");
       }
@@ -292,7 +292,7 @@ class _Pad extends StatefulWidget {
   final String sub;
   final Color color;
   final Future<void> Function() onTap;
-  const _Pad({super.key, required this.label, required this.sub, required this.color, required this.onTap});
+  const _Pad({required this.label, required this.sub, required this.color, required this.onTap});
 
   @override
   State<_Pad> createState() => _PadState();

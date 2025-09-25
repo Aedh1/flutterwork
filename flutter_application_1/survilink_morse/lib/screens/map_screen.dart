@@ -17,13 +17,13 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   // centres médicaux (modifiable)
   final List<Marker> _centers = [
-    Marker(point: LatLng(48.8566, 2.3522), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8660, 2.3600), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8450, 2.3400), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8700, 2.3300), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8500, 2.3700), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8585, 2.2950), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
-    Marker(point: LatLng(48.8400, 2.3600), width: 40, height: 40, child: const Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8566, 2.3522), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8660, 2.3600), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8450, 2.3400), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8700, 2.3300), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8500, 2.3700), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8585, 2.2950), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
+    const Marker(point: LatLng(48.8400, 2.3600), width: 40, height: 40, child: Icon(Icons.local_hospital, color: Colors.red, size: 36)),
     // ajoute en-dessous si besoin
   ];
 
@@ -123,10 +123,10 @@ class _MapScreenState extends State<MapScreen> {
   // fab pour lancer download avec une popup simple (zone + zoom prédéf)
   void _promptDownload() async {
     // exemple simple : area around Paris center +-0.05 deg
-    final sw = LatLng(48.815, 2.24); // sud-ouest
-    final ne = LatLng(48.90, 2.45);  // nord-est
-    final minZoom = 12;
-    final maxZoom = 14;
+    const sw = LatLng(48.815, 2.24); // sud-ouest
+    const ne = LatLng(48.90, 2.45);  // nord-est
+    const minZoom = 12;
+    const maxZoom = 14;
 
     final ok = await showDialog<bool>(
       context: context,
@@ -185,7 +185,7 @@ class _MapScreenState extends State<MapScreen> {
     return FutureBuilder<String>(
       future: fileTemplateFuture,
       builder: (ctx, snap) {
-        final hasLocal = false;
+        const hasLocal = false;
         if (snap.connectionState == ConnectionState.done) {
           // on sait où sont les tuiles locales
         }
@@ -208,7 +208,7 @@ class _MapScreenState extends State<MapScreen> {
               return Stack(
                 children: [
                   FlutterMap(
-                    options: MapOptions(
+                    options: const MapOptions(
                       initialCenter: LatLng(48.8566, 2.3522),
                       initialZoom: 12,
                     ),
@@ -216,7 +216,7 @@ class _MapScreenState extends State<MapScreen> {
                       // If local tiles available, add file tile layer first
                       if (localAvailable)
                         TileLayer(
-                          urlTemplate: '${snap.data ?? ''}',
+                          urlTemplate: snap.data ?? '',
                           tileProvider: FileTileProvider(),
                           // file provider uses local files like /.../{z}/{x}/{y}.png
                         ),

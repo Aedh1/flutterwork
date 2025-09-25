@@ -341,7 +341,7 @@ class _MorseScreenState extends State<MorseScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
               child: DropdownButtonFormField<String>(
-                value: _selectedPreset,
+                initialValue: _selectedPreset,
                 items: _presets
                     .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                     .toList(),
